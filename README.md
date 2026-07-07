@@ -1,5 +1,4 @@
 # fastload
-
 **fastload** is a lightweight Python library for loading large CSV and Excel files in chunks, with automatic encoding and delimiter detection, and progress bars.
 
 ## Features
