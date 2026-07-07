@@ -80,7 +80,7 @@ def load_file(
     """
     filepath = Path(filepath)
     suffix = filepath.suffix.lower()
-    if suffix in ('.csv', '.tsv', '.txt'):
+    if suffix in ('.csv', '.tsv'):          # <-- .txt удалён
         return load_csv(filepath, **kwargs)
     elif suffix in ('.xlsx', '.xlsm'):
         return load_excel(filepath, **kwargs)
