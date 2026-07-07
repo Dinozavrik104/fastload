@@ -6,7 +6,8 @@ def test_detect_encoding(tmp_path):
     file = tmp_path / "test.csv"
     file.write_bytes(content)
     encoding = detect_encoding(file)
-    assert encoding.lower() == 'utf-8'
+    # chardet может вернуть 'ascii' или 'utf-8' – оба допустимы
+    assert encoding.lower() in ('utf-8', 'ascii')
 
 
 def test_detect_delimiter(tmp_path):

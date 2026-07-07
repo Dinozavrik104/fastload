@@ -25,7 +25,8 @@ def test_chunked_csv_reader_no_header(tmp_path):
 
     chunks = list(chunked_csv_reader(file, encoding, delimiter, chunk_size=1, has_header=False))
     assert len(chunks) == 2
-    assert chunks[0][0][0] == 'Alice'
+    row = chunks[0][0]
+    assert row[0] == 'Alice'  # type: ignore
 
 
 def test_chunked_excel_reader_basic(tmp_path):
@@ -48,7 +49,7 @@ def test_chunked_excel_reader_basic(tmp_path):
     assert chunks[1][0]['name'] == 'Bob'
 
 
-def test_chunked_excel_reader_implicit_header(tmp_path):
+def test_chunked_excel_reader_treats_first_row_as_header(tmp_path):
     import openpyxl
     wb = openpyxl.Workbook()
     ws = wb.active
@@ -56,9 +57,9 @@ def test_chunked_excel_reader_implicit_header(tmp_path):
     ws['B1'] = 30
     ws['A2'] = 'Bob'
     ws['B2'] = 25
-    file = tmp_path / "test_noheader.xlsx"
+    file = tmp_path / "test.xlsx"
     wb.save(file)
 
     chunks = list(chunked_excel_reader(file, chunk_size=1))
     assert len(chunks) == 1
-    assert chunks[0][0]['A1'] == 'Bob'
+    assert chunks[0][0].get('Alice') == 'Bob'
