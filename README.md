@@ -11,7 +11,7 @@
 
 ## Installation
 ```bash
-pip install fastload
+pip install fastload-data
 ```
 For development:
 ```bash

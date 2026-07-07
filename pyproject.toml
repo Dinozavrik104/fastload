@@ -3,17 +3,16 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "fastload"
+name = "fastload-data"
 version = "0.1.0"
 description = "Efficient chunked loader for large CSV and Excel files"
 readme = "README.md"
 authors = [
     {name = "Stepan Bogdanov", email = "Stemix17ap@gmail.com"}
 ]
-license = {text = "MIT"}
+license = "MIT"
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
 requires-python = ">=3.8"
